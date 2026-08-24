@@ -10,15 +10,36 @@
 					body { margin: 0; overflow: hidden; font-family: sans-serif; }
 					#bang-thong-bao {
 					position: fixed; top: 15px; left: 50%; transform: translateX(-50%);
-					background: rgba(15, 23, 42, 0.9); color: white; padding: 12px 20px;
+					background: rgba(15, 23, 42, 0.92); color: white; padding: 12px 22px;
 					border-radius: 12px; text-align: center; z-index: 9999; font-size: 14px;
-					width: 85%; max-width: 360px; box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-					border: 1px solid rgba(255,255,255,0.1);
+					width: 85%; max-width: 380px; box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+					border: 1px solid rgba(255,255,255,0.15);
 					}
-					#tieu-de { font-weight: bold; color: #38bdf8; font-size: 16px; margin-bottom: 4px; }
+					#tieu-de { font-weight: bold; color: #f59e0b; font-size: 16px; margin-bottom: 4px; }
+					
+					/* Màn hình mở khóa quyền Âm thanh & Camera */
+					#lop-kich-hoat {
+					position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+					background: rgba(15, 23, 42, 0.95); z-index: 99999; display: flex;
+					flex-direction: column; justify-content: center; align-items: center; color: white;
+					}
+					#btn-kich-hoat {
+					padding: 14px 28px; font-size: 16px; font-weight: bold;
+					background: #38bdf8; color: #0f172a; border: none;
+					border-radius: 30px; cursor: pointer; margin-top: 15px;
+					box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4);
+					}
 				</style>
 			</head>
 			<body>
+				
+				<!-- Lớp phủ bắt buộc chạm màn hình để cấp quyền loa/âm thanh -->
+				<div id="lop-kich-hoat">
+					<h2 style="margin: 0; font-size: 20px; color: #38bdf8;">PHÒNG THÍ NGHIỆM AR</h2>
+					<p style="color: #94a3b8; font-size: 14px; margin-top: 8px;">Nhấn nút bên dưới để bật camera và thuyết minh giọng đọc</p>
+					<button id="btn-kich-hoat" onclick="moKhoaAmThanh()">BẮT ĐẦU TRẢI NGHIỆM</button>
+				</div>
+				
 				<div id="bang-thong-bao">
 					<div id="tieu-de">Đang tìm thẻ...</div>
 					<div id="noi-dung">Hãy hướng camera vào thẻ Na và H₂O rồi đẩy lại gần nhau</div>
@@ -35,37 +56,37 @@
 					
 					<!-- Thẻ 0: Natri (Na) -->
 					<a-entity id="the-na" mindar-image-target="targetIndex: 0">
-						<!-- Khối kim loại Na ban đầu -->
 						<a-entity id="vat-the-na">
-							<a-sphere position="0 0 0" radius="0.25" color="#94a3b8" metalness="0.8" roughness="0.2"></a-sphere>
+							<a-sphere position="0 0 0" radius="0.25" color="#94a3b8" metalness="0.85" roughness="0.2"></a-sphere>
 							<a-text value="Natri (Na)" position="0 0.4 0" align="center" scale="0.6 0.6 0.6" color="#ffffff"></a-text>
 						</a-entity>
 						
-						<!-- Cụm hiệu ứng phản ứng mãnh liệt (Lửa nhiệt + Bọt khí H2 bay lên) -->
+						<!-- Hiệu ứng bùng cháy -->
 						<a-entity id="hieu-ung-chay" visible="false">
-							<!-- Ngọn lửa / Khối nhiệt bùng nổ nhấp nháy -->
-							<a-sphere position="0 0.1 0" radius="0.35" color="#ff4500" material="opacity: 0.85; transparent: true"
-								animation="property: scale; to: 1.6 1.6 1.6; dir: alternate; dur: 250; loop: true">
-							</a-sphere>
-							<a-sphere position="0 0.1 0" radius="0.2" color="#ffd700" material="opacity: 0.9; transparent: true"
-								animation="property: scale; to: 1.3 1.3 1.3; dir: alternate; dur: 180; loop: true">
-							</a-sphere>
+							<a-light type="point" color="#ff7700" intensity="3" distance="2" position="0 0.2 0"></a-light>
+							<a-sphere position="0 0.1 0" radius="0.32" color="#dc2626" material="opacity: 0.8; transparent: true"
+								animation="property: scale; to: 1.8 2.2 1.8; dir: alternate; dur: 120; loop: true"></a-sphere>
+							<a-sphere position="0 0.15 0" radius="0.24" color="#ea580c" material="opacity: 0.9; transparent: true"
+								animation="property: scale; to: 1.5 1.9 1.5; dir: alternate; dur: 90; loop: true"></a-sphere>
+							<a-sphere position="0 0.1 0" radius="0.16" color="#fef08a" material="opacity: 1; transparent: true"
+								animation="property: scale; to: 1.3 1.5 1.3; dir: alternate; dur: 70; loop: true"></a-sphere>
 							
-							<!-- Các bọt khí Hidro (H2) sủi bọt bay thẳng lên cao -->
-							<a-sphere position="-0.1 0.3 0" radius="0.08" color="#38bdf8" material="opacity: 0.8; transparent: true"
-								animation="property: position; to: -0.15 1.2 0; dur: 800; loop: true">
-							</a-sphere>
-							<a-sphere position="0.1 0.2 0" radius="0.09" color="#38bdf8" material="opacity: 0.8; transparent: true"
-								animation="property: position; to: 0.2 1.4 0; dur: 1000; loop: true">
-							</a-sphere>
-							<a-text value="H2 bay len!" position="0 1.5 0" align="center" scale="0.7 0.7 0.7" color="#38bdf8"></a-text>
+							<!-- Tia lửa bắn tóe -->
+							<a-cone position="0.2 0.3 0" rotation="0 0 -45" radius-bottom="0.04" radius-top="0.005" height="0.35" color="#f59e0b"
+								animation="property: position; to: 0.45 0.7 0.1; dur: 350; loop: true"></a-cone>
+							<a-cone position="-0.2 0.3 0" rotation="0 0 45" radius-bottom="0.04" radius-top="0.005" height="0.35" color="#f59e0b"
+								animation="property: position; to: -0.45 0.65 -0.1; dur: 300; loop: true"></a-cone>
+							
+							<!-- Khói và H2 -->
+							<a-sphere position="0 0.4 0" radius="0.12" color="#e2e8f0" material="opacity: 0.6; transparent: true"
+								animation="property: position; to: 0 1.5 0; dur: 800; loop: true"></a-sphere>
+							<a-text value="H2 boc chay!" position="0 1.7 0" align="center" scale="0.7 0.7 0.7" color="#f59e0b"></a-text>
 						</a-entity>
 					</a-entity>
 					
 					<!-- Thẻ 1: Nước (H2O) -->
 					<a-entity id="the-nuoc" mindar-image-target="targetIndex: 1">
 						<a-entity id="vat-the-nuoc">
-							<!-- Phân tử nước -->
 							<a-sphere position="0 0 0" radius="0.18" color="#ef4444"></a-sphere>
 							<a-sphere position="-0.15 0.12 0" radius="0.1" color="#ffffff"></a-sphere>
 							<a-sphere position="0.15 0.12 0" radius="0.1" color="#ffffff"></a-sphere>
@@ -75,6 +96,70 @@
 				</a-scene>
 				
 				<script>
+					let daMoKhoaAmThanh = false;
+					let audioCtx = null;
+					let amThanhNoise = null;
+					
+					// Kích hoạt giải phóng AudioContext và SpeechSynthesis khi người dùng chạm nút
+					function moKhoaAmThanh() {
+					daMoKhoaAmThanh = true;
+					document.getElementById('lop-kich-hoat').style.display = 'none';
+					
+					try {
+					if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+					if (audioCtx.state === 'suspended') audioCtx.resume();
+					} catch (e) {}
+					
+					if ('speechSynthesis' in window) {
+					// Nạp trước một phát âm rỗng để mở luồng TTS
+					const amThanhMoDau = new SpeechSynthesisUtterance(' ');
+					window.speechSynthesis.speak(amThanhMoDau);
+					}
+					}
+					
+					function batAmThanhLua() {
+					try {
+					if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+					if (audioCtx.state === 'suspended') audioCtx.resume();
+					
+					const bufferSize = audioCtx.sampleRate * 2;
+					const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+					const data = buffer.getChannelData(0);
+					for (let i = 0; i < bufferSize; i++) {
+					data[i] = Math.random() * 2 - 1;
+					}
+					amThanhNoise = audioCtx.createBufferSource();
+					amThanhNoise.buffer = buffer;
+					amThanhNoise.loop = true;
+					
+					const filter = audioCtx.createBiquadFilter();
+					filter.type = 'bandpass';
+					filter.frequency.value = 1200;
+					
+					amThanhNoise.connect(filter);
+					filter.connect(audioCtx.destination);
+					amThanhNoise.start();
+					} catch (e) {}
+					}
+					
+					function tatAmThanhLua() {
+					if (amThanhNoise) {
+					try { amThanhNoise.stop(); } catch(e){}
+					amThanhNoise = null;
+					}
+					}
+					
+					function phatGiongNoi(cauNoi) {
+					if ('speechSynthesis' in window) {
+					window.speechSynthesis.cancel();
+					const msg = new SpeechSynthesisUtterance(cauNoi);
+					msg.lang = 'vi-VN';
+					msg.rate = 0.95;
+					msg.pitch = 1.0;
+					window.speechSynthesis.speak(msg);
+					}
+					}
+					
 					const theNa = document.querySelector('#the-na');
 					const theNuoc = document.querySelector('#the-nuoc');
 					const vatTheNa = document.querySelector('#vat-the-na');
@@ -85,16 +170,6 @@
 					
 					let daXayRaPhanUng = false;
 					
-					function phatGiongNoi(cauNoi) {
-					if ('speechSynthesis' in window) {
-					window.speechSynthesis.cancel();
-					const msg = new SpeechSynthesisUtterance(cauNoi);
-					msg.lang = 'vi-VN';
-					msg.rate = 1.0;
-					window.speechSynthesis.speak(msg);
-					}
-					}
-					
 					function theoDoiKhoangCach() {
 					const thayNa = theNa.object3D.visible;
 					const thayNuoc = theNuoc.object3D.visible;
@@ -104,27 +179,26 @@
 					const viTriNuoc = theNuoc.object3D.position;
 					const khoangCach = viTriNa.distanceTo(viTriNuoc);
 					
-					// Khi 2 thẻ lại gần nhau
 					if (khoangCach < 0.65 && !daXayRaPhanUng) {
 					daXayRaPhanUng = true;
 					
-					tieuDe.innerText = "2Na + 2H₂O → 2NaOH + H₂↑";
-					noiDung.innerText = "Phản ứng tỏa nhiệt mạnh, nóng chảy thành giọt tròn và thoát khí H₂!";
+					tieuDe.innerText = "2Na + 2H₂O → 2NaOH + H₂↑ (Tỏa nhiệt & Bốc cháy)";
+					noiDung.innerText = "Natri nóng chảy vo tròn chạy trên mặt nước, khí H₂ sinh ra bùng cháy với ngọn lửa màu vàng!";
 					
-					// Ẩn mô hình cũ, kích hoạt khối lửa nhiệt & bọt khí
 					vatTheNa.setAttribute('visible', 'false');
 					vatTheNuoc.setAttribute('visible', 'false');
 					hieuUngChay.setAttribute('visible', 'true');
 					
-					phatGiongNoi("Natri nóng chảy và phản ứng mãnh liệt trên mặt nước, tỏa nhiều nhiệt và giải phóng khí hi-đrô.");
+					batAmThanhLua();
+					phatGiongNoi("Natri phản ứng mãnh liệt, tỏa lượng nhiệt rất lớn làm khí hi-đrô bốc cháy với ngọn lửa màu vàng đặc trưng!");
 					}
 					} else if (!thayNa && !thayNuoc) {
-					// Tách ra hoặc rời camera thì reset
 					if (daXayRaPhanUng) {
 					daXayRaPhanUng = false;
 					vatTheNa.setAttribute('visible', 'true');
 					vatTheNuoc.setAttribute('visible', 'true');
 					hieuUngChay.setAttribute('visible', 'false');
+					tatAmThanhLua();
 					tieuDe.innerText = "Đang tìm thẻ...";
 					noiDung.innerText = "Hãy hướng camera vào thẻ Na và H₂O rồi đẩy lại gần nhau";
 					}
