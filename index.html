@@ -10,22 +10,43 @@
 					body { margin: 0; overflow: hidden; font-family: sans-serif; }
 					#bang-thong-bao {
 					position: fixed; top: 15px; left: 50%; transform: translateX(-50%);
-					background: rgba(15, 23, 42, 0.88); color: white; padding: 12px 20px;
+					background: rgba(15, 23, 42, 0.9); color: white; padding: 12px 20px;
 					border-radius: 12px; text-align: center; z-index: 9999; font-size: 14px;
 					width: 85%; max-width: 360px; box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-					border: 1px solid rgba(255,255,255,0.1);
 					}
 					#tieu-de { font-weight: bold; color: #38bdf8; font-size: 16px; margin-bottom: 4px; }
+					
+					/* Màn hình chờ bắt đầu để mở khóa Camera và Âm thanh */
+					#man-hinh-cho {
+					position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+					background: #0f172a; z-index: 99999; display: flex;
+					flex-direction: column; justify-content: center; align-items: center; color: white;
+					}
+					#btn-start {
+					padding: 14px 28px; font-size: 16px; font-weight: bold;
+					background: #38bdf8; color: #0f172a; border: none;
+					border-radius: 30px; cursor: pointer; margin-top: 20px;
+					box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4);
+					}
 				</style>
 			</head>
 			<body>
+				
+				<!-- Màn hình chờ bấm nút -->
+				<div id="man-hinh-cho">
+					<h2 style="margin: 0; font-size: 22px; color: #38bdf8;">PHÒNG THÍ NGHIỆM AR</h2>
+					<p style="color: #94a3b8; font-size: 14px; margin-top: 8px;">Mô phỏng: Na + H₂O</p>
+					<button id="btn-start" onclick="batDau()">BẮT ĐẦU TRẢI NGHIỆM</button>
+				</div>
+				
+				<!-- Bảng thông báo AR -->
 				<div id="bang-thong-bao">
 					<div id="tieu-de">Đang tìm thẻ...</div>
-					<div id="noi-dung">Hãy hướng camera vào thẻ Na và H₂O rồi đẩy lại gần nhau</div>
+					<div id="noi-dung">Hướng camera vào thẻ Na và H₂O rồi đẩy lại gần</div>
 				</div>
 				
 				<a-scene 
-					mindar-image="imageTargetSrc: ./targets.mind; filterMinCF:0.001; filterBeta: 1000; maxTrack: 2" 
+					mindar-image="imageTargetSrc: ./targets.mind; maxTrack: 2; uiLoading: no;" 
 					color-space="sRGB" 
 					renderer="colorManagement: true, physicallyCorrectLights" 
 					vr-mode-ui="enabled: false" 
@@ -49,7 +70,7 @@
 						<a-text value="Nuoc (H2O)" position="0 0.4 0" align="center" scale="0.6 0.6 0.6" color="#ffffff"></a-text>
 					</a-entity>
 					
-					<!-- Hiệu ứng phản ứng khi 2 thẻ chạm gần nhau -->
+					<!-- Hiệu ứng phản ứng khi chạm gần nhau -->
 					<a-entity id="hieu-ung-phan-ung" position="0 0 0" visible="false">
 						<a-sphere position="0 0 0" radius="0.32" color="#f97316" material="opacity: 0.75; transparent: true" animation="property: scale; to: 1.4 1.4 1.4; dir: alternate; dur: 400; loop: true"></a-sphere>
 						<a-sphere position="0 0.4 0" radius="0.08" color="#38bdf8" animation="property: position; to: 0 1.2 0; dur: 900; loop: true"></a-sphere>
@@ -57,6 +78,14 @@
 				</a-scene>
 				
 				<script>
+					function batDau() {
+					document.getElementById('man-hinh-cho').style.display = 'none';
+					if ('speechSynthesis' in window) {
+					const kickHoatAmThanh = new SpeechSynthesisUtterance('');
+					window.speechSynthesis.speak(kickHoatAmThanh);
+					}
+					}
+					
 					const theNa = document.querySelector('#the-na');
 					const theNuoc = document.querySelector('#the-nuoc');
 					const khoiNa = document.querySelector('#khoi-na');
@@ -88,7 +117,6 @@
 					
 					if (khoangCach < 0.55 && !daXayRaPhanUng) {
 					daXayRaPhanUng = true;
-					
 					tieuDe.innerText = "2Na + 2H₂O → 2NaOH + H₂↑";
 					noiDung.innerText = "Phản ứng tỏa nhiệt mạnh, thoát khí Hidro và tạo dung dịch kiềm!";
 					
