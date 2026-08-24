@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="UTF-8">
 			<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-				<title>AR Hóa Học - Natri Bốc Cháy Trong Nước</title>
+				<title>AR Hóa Học - Na Bốc Cháy Trong Nước</title>
 				<script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
 				<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.2/dist/mindar-image-aframe.prod.js"></script>
 				<style>
@@ -49,20 +49,21 @@
 					vr-mode-ui="enabled: false" 
 					device-orientation-permission-ui="enabled: false">
 					
-					<!-- Ánh sáng môi trường toàn phần tránh vật thể bị đen -->
-					<a-light type="ambient" color="#ffffff" intensity="1.5"></a-light>
-					<a-light type="directional" color="#ffffff" intensity="1.0" position="0 2 1"></a-light>
+					<!-- Ánh sáng môi trường toàn phần, giúp hiển thị đúng màu vật liệu -->
+					<a-light type="ambient" color="#ffffff" intensity="1.2"></a-light>
+					<a-light type="directional" color="#ffffff" intensity="0.8" position="0 3 2"></a-light>
 					
 					<a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 					
 					<!-- Thẻ 0: Natri (Na) -->
 					<a-entity id="the-na" mindar-image-target="targetIndex: 0">
 						<a-entity id="vat-the-na">
-							<a-sphere position="0 0 0" radius="0.22" material="color: #cbd5e1; shader: standard; roughness: 0.3"></a-sphere>
+							<!-- Chỉnh Na thành màu trắng bạc kim loại -->
+							<a-sphere position="0 0 0" radius="0.22" material="color: #c0c0c0; shader: standard; metalness: 0.8; roughness: 0.2"></a-sphere>
 							<a-text value="Natri (Na)" position="0 0.35 0" align="center" scale="0.6 0.6 0.6" color="#ffffff"></a-text>
 						</a-entity>
 						
-						<!-- HIỆU ỨNG LỬA VÀNG TỰ PHÁT SÁNG & KHÓI TRẮNG -->
+						<!-- HIỆU ỨNG LỬA VÀNG TỰ PHÁT SÁNG & KHÓI TRẮNG (ĐÃ SỬA LỖI ĐEN) -->
 						<a-entity id="cum-phan-ung" visible="false">
 							
 							<!-- Giọt Natri nóng chảy chạy vòng quanh -->
@@ -70,32 +71,32 @@
 								animation="property: position; to: 0.1 0.08 0.08; dir: alternate; dur: 150; loop: true">
 							</a-sphere>
 							
-							<!-- Lớp lửa ngoài: Cam sáng -->
+							<!-- Lớp lửa ngoài: Cam sáng (Thêm depthWrite: false để tránh bị đen) -->
 							<a-cone position="0 0.3 0" rotation="0 0 0" radius-bottom="0.26" radius-top="0.01" height="0.65" 
-								material="color: #ea580c; shader: flat; opacity: 0.85; transparent: true"
+								material="color: #ea580c; shader: flat; opacity: 0.85; transparent: true; depthWrite: false"
 								animation="property: scale; to: 1.3 1.5 1.3; dir: alternate; dur: 110; loop: true">
 							</a-cone>
 							
 							<!-- Lớp lửa giữa: Vàng rực đặc trưng Natri -->
 							<a-cone position="0 0.28 0" rotation="0 45 0" radius-bottom="0.18" radius-top="0.01" height="0.55" 
-								material="color: #facc15; shader: flat; opacity: 0.95; transparent: true"
+								material="color: #facc15; shader: flat; opacity: 0.95; transparent: true; depthWrite: false"
 								animation="property: scale; to: 1.4 1.4 1.4; dir: alternate; dur: 80; loop: true">
 							</a-cone>
 							
 							<!-- Lõi lửa trong cùng: Trắng vàng chói -->
 							<a-sphere position="0 0.15 0" radius="0.12" 
-								material="color: #fef08a; shader: flat"
+								material="color: #ffffff; shader: flat"
 								animation="property: scale; to: 1.25 1.4 1.25; dir: alternate; dur: 60; loop: true">
 							</a-sphere>
 							
-							<!-- Khói trắng bốc lên cuộn dần -->
-							<a-sphere position="0 0.65 0" radius="0.12" material="color: #ffffff; shader: flat; opacity: 0.7; transparent: true"
+							<!-- Khói trắng tinh bốc lên cuộn dần (Thêm depthWrite: false) -->
+							<a-sphere position="0 0.65 0" radius="0.12" material="color: #ffffff; shader: flat; opacity: 0.8; transparent: true; depthWrite: false"
 								animation="property: position; to: 0.05 1.3 0; dur: 700; loop: true"
 								animation__sz="property: scale; to: 1.8 1.8 1.8; dur: 700; loop: true"
 								animation__op="property: material.opacity; to: 0; dur: 700; loop: true">
 							</a-sphere>
 							
-							<a-sphere position="0.05 0.75 0" radius="0.14" material="color: #ffffff; shader: flat; opacity: 0.6; transparent: true"
+							<a-sphere position="0.05 0.75 0" radius="0.14" material="color: #ffffff; shader: flat; opacity: 0.7; transparent: true; depthWrite: false"
 								animation="property: position; to: -0.05 1.5 0.05; dur: 900; loop: true"
 								animation__sz="property: scale; to: 2.2 2.2 2.2; dur: 900; loop: true"
 								animation__op="property: material.opacity; to: 0; dur: 900; loop: true">
@@ -108,9 +109,10 @@
 					<!-- Thẻ 1: Nước (H2O) -->
 					<a-entity id="the-nuoc" mindar-image-target="targetIndex: 1">
 						<a-entity id="vat-the-nuoc">
-							<a-sphere position="0 0 0" radius="0.18" material="color: #ef4444; shader: standard"></a-sphere>
-							<a-sphere position="-0.15 0.12 0" radius="0.1" material="color: #ffffff; shader: standard"></a-sphere>
-							<a-sphere position="0.15 0.12 0" radius="0.1" material="color: #ffffff; shader: standard"></a-sphere>
+							<!-- Màu chuẩn phân tử Nước: Oxi đỏ tươi, Hidro trắng tinh -->
+							<a-sphere position="0 0 0" radius="0.18" material="color: #ff0000; shader: standard; roughness: 0.4"></a-sphere>
+							<a-sphere position="-0.15 0.12 0" radius="0.1" material="color: #ffffff; shader: standard; roughness: 0.4"></a-sphere>
+							<a-sphere position="0.15 0.12 0" radius="0.1" material="color: #ffffff; shader: standard; roughness: 0.4"></a-sphere>
 							<a-text value="Nuoc (H2O)" position="0 0.35 0" align="center" scale="0.6 0.6 0.6" color="#ffffff"></a-text>
 						</a-entity>
 					</a-entity>
