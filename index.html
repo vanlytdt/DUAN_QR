@@ -3,36 +3,29 @@
 	<head>
 		<meta charset="UTF-8">
 			<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-				<title>AR Phòng Thí Nghiệm Hóa Học Đa Chất</title>
+				<title>AR Hóa Học - Na tác dụng Nước</title>
 				<script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
 				<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.2/dist/mindar-image-aframe.prod.js"></script>
 				<style>
 					body { margin: 0; overflow: hidden; font-family: sans-serif; }
-					#ui-container {
-					position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
-					width: 90%; max-width: 420px; z-index: 1000;
+					#bang-thong-bao {
+					position: fixed; top: 15px; left: 50%; transform: translateX(-50%);
+					background: rgba(15, 23, 42, 0.88); color: white; padding: 12px 20px;
+					border-radius: 12px; text-align: center; z-index: 9999; font-size: 14px;
+					width: 85%; max-width: 360px; box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+					border: 1px solid rgba(255,255,255,0.1);
 					}
-					.status-card {
-					background: rgba(15, 23, 42, 0.88); color: #fff;
-					padding: 12px 16px; border-radius: 12px;
-					backdrop-filter: blur(8px); text-align: center;
-					border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-					}
-					.reaction-title { font-size: 16px; font-weight: bold; color: #38bdf8; margin-bottom: 4px; }
-					.reaction-desc { font-size: 13px; color: #cbd5e1; line-height: 1.4; }
+					#tieu-de { font-weight: bold; color: #38bdf8; font-size: 16px; margin-bottom: 4px; }
 				</style>
 			</head>
 			<body>
-				<div id="ui-container">
-					<div class="status-card">
-						<div id="status-title" class="reaction-title">Phòng thí nghiệm ảo AR</div>
-						<div id="status-desc" class="reaction-desc">Đặt 2 thẻ hóa chất bất kỳ vào camera và đẩy lại gần nhau</div>
-					</div>
+				<div id="bang-thong-bao">
+					<div id="tieu-de">Đang tìm thẻ...</div>
+					<div id="noi-dung">Hãy hướng camera vào thẻ Na và H₂O rồi đẩy lại gần nhau</div>
 				</div>
 				
-				<!-- Cấu hình maxTrack: 4 để nhận diện tối đa 4 thẻ cùng lúc -->
 				<a-scene 
-					mindar-image="imageTargetSrc: ./targets.mind; filterMinCF:0.001; filterBeta: 1000; maxTrack: 4" 
+					mindar-image="imageTargetSrc: ./targets.mind; filterMinCF:0.001; filterBeta: 1000; maxTrack: 2" 
 					color-space="sRGB" 
 					renderer="colorManagement: true, physicallyCorrectLights" 
 					vr-mode-ui="enabled: false" 
@@ -41,14 +34,14 @@
 					<a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 					
 					<!-- Thẻ 0: Natri (Na) -->
-					<a-entity id="target-0" class="chem-target" data-index="0" mindar-image-target="targetIndex: 0">
-						<a-sphere class="model" position="0 0 0" radius="0.25" color="#94a3b8" metalness="0.8"></a-sphere>
+					<a-entity id="the-na" mindar-image-target="targetIndex: 0">
+						<a-sphere id="khoi-na" position="0 0 0" radius="0.25" color="#94a3b8" metalness="0.8"></a-sphere>
 						<a-text value="Natri (Na)" position="0 0.4 0" align="center" scale="0.6 0.6 0.6" color="#ffffff"></a-text>
 					</a-entity>
 					
 					<!-- Thẻ 1: Nước (H2O) -->
-					<a-entity id="target-1" class="chem-target" data-index="1" mindar-image-target="targetIndex: 1">
-						<a-entity class="model" position="0 0 0">
+					<a-entity id="the-nuoc" mindar-image-target="targetIndex: 1">
+						<a-entity id="khoi-nuoc" position="0 0 0">
 							<a-sphere position="0 0 0" radius="0.18" color="#ef4444"></a-sphere>
 							<a-sphere position="-0.15 0.12 0" radius="0.1" color="#ffffff"></a-sphere>
 							<a-sphere position="0.15 0.12 0" radius="0.1" color="#ffffff"></a-sphere>
@@ -56,133 +49,74 @@
 						<a-text value="Nuoc (H2O)" position="0 0.4 0" align="center" scale="0.6 0.6 0.6" color="#ffffff"></a-text>
 					</a-entity>
 					
-					<!-- Thẻ 2: Axit Clohidric (HCl) -->
-					<a-entity id="target-2" class="chem-target" data-index="2" mindar-image-target="targetIndex: 2">
-						<a-entity class="model" position="0 0 0">
-							<!-- Clo to màu xanh lá, Hidro nhỏ màu trắng -->
-							<a-sphere position="0 0 0" radius="0.22" color="#22c55e"></a-sphere>
-							<a-sphere position="0.18 0.1 0" radius="0.1" color="#ffffff"></a-sphere>
-						</a-entity>
-						<a-text value="Axit (HCl)" position="0 0.4 0" align="center" scale="0.6 0.6 0.6" color="#ffffff"></a-text>
-					</a-entity>
-					
-					<!-- Thẻ 3: Natri Hidroxit (NaOH) -->
-					<a-entity id="target-3" class="chem-target" data-index="3" mindar-image-target="targetIndex: 3">
-						<a-entity class="model" position="0 0 0">
-							<a-sphere position="-0.15 0 0" radius="0.2" color="#94a3b8"></a-sphere>
-							<a-sphere position="0.1 0 0" radius="0.16" color="#ef4444"></a-sphere>
-							<a-sphere position="0.25 0.08 0" radius="0.08" color="#ffffff"></a-sphere>
-						</a-entity>
-						<a-text value="Bazơ (NaOH)" position="0 0.4 0" align="center" scale="0.6 0.6 0.6" color="#ffffff"></a-text>
-					</a-entity>
-					
-					<!-- Hiệu ứng phản ứng động đặt ở trung tâm -->
-					<a-entity id="reaction-effect" position="0 0 0" visible="false">
-						<a-sphere id="effect-glow" position="0 0 0" radius="0.35" material="opacity: 0.7; transparent: true" animation="property: scale; to: 1.4 1.4 1.4; dir: alternate; dur: 450; loop: true"></a-sphere>
+					<!-- Hiệu ứng phản ứng khi 2 thẻ chạm gần nhau -->
+					<a-entity id="hieu-ung-phan-ung" position="0 0 0" visible="false">
+						<a-sphere position="0 0 0" radius="0.32" color="#f97316" material="opacity: 0.75; transparent: true" animation="property: scale; to: 1.4 1.4 1.4; dir: alternate; dur: 400; loop: true"></a-sphere>
+						<a-sphere position="0 0.4 0" radius="0.08" color="#38bdf8" animation="property: position; to: 0 1.2 0; dur: 900; loop: true"></a-sphere>
 					</a-entity>
 				</a-scene>
 				
 				<script>
-					const REACTION_DB = {
-					"0-1": {
-					equation: "2Na + 2H₂O → 2NaOH + H₂↑",
-					desc: "Phản ứng tỏa nhiệt mạnh, thoát khí Hidro và tạo dung dịch kiềm!",
-					color: "#f97316",
-					voice: "Phản ứng xảy ra mãnh liệt! Natri tác dụng với nước giải phóng khí hi-đrô và tạo dung dịch kiềm Natri hi-đrô-xít."
-					},
-					"2-3": {
-					equation: "HCl + NaOH → NaCl + H₂O",
-					desc: "Phản ứng trung hòa tạo muối ăn và nước, môi trường chuyển về pH 7.",
-					color: "#10b981",
-					voice: "Phản ứng trung hòa giữa axit và bazơ tạo thành muối Natri Clorua và nước."
-					}
-					};
+					const theNa = document.querySelector('#the-na');
+					const theNuoc = document.querySelector('#the-nuoc');
+					const khoiNa = document.querySelector('#khoi-na');
+					const khoiNuoc = document.querySelector('#khoi-nuoc');
+					const hieuUng = document.querySelector('#hieu-ung-phan-ung');
+					const tieuDe = document.querySelector('#tieu-de');
+					const noiDung = document.querySelector('#noi-dung');
 					
-					const targets = Array.from(document.querySelectorAll('.chem-target'));
-					const reactionEffect = document.querySelector('#reaction-effect');
-					const effectGlow = document.querySelector('#effect-glow');
-					const statusTitle = document.querySelector('#status-title');
-					const statusDesc = document.querySelector('#status-desc');
+					let daXayRaPhanUng = false;
 					
-					let currentReactionKey = null;
-					
-					function speakAI(text) {
+					function phatGiongNoi(cauNoi) {
 					if ('speechSynthesis' in window) {
 					window.speechSynthesis.cancel();
-					const msg = new SpeechSynthesisUtterance(text);
+					const msg = new SpeechSynthesisUtterance(cauNoi);
 					msg.lang = 'vi-VN';
+					msg.rate = 1.0;
 					window.speechSynthesis.speak(msg);
 					}
 					}
 					
-					function checkReactions() {
-					// Lọc các thẻ đang xuất hiện trước camera
-					const visibleTargets = targets.filter(t => t.object3D.visible);
+					function theoDoiKhoangCach() {
+					const thayNa = theNa.object3D.visible;
+					const thayNuoc = theNuoc.object3D.visible;
 					
-					if (visibleTargets.length >= 2) {
-					// So sánh từng cặp thẻ đang nhìn thấy
-					for (let i = 0; i < visibleTargets.length; i++) {
-					for (let j = i + 1; j < visibleTargets.length; j++) {
-					const t1 = visibleTargets[i];
-					const t2 = visibleTargets[j];
+					if (thayNa && thayNuoc) {
+					const viTriNa = theNa.object3D.position;
+					const viTriNuoc = theNuoc.object3D.position;
+					const khoangCach = viTriNa.distanceTo(viTriNuoc);
 					
-					const idx1 = parseInt(t1.dataset.index);
-					const idx2 = parseInt(t2.dataset.index);
+					if (khoangCach < 0.55 && !daXayRaPhanUng) {
+					daXayRaPhanUng = true;
 					
-					// Tạo key theo thứ tự số nhỏ đứng trước (vd: 0-1 hoặc 2-3)
-					const pairKey = `${Math.min(idx1, idx2)}-${Math.max(idx1, idx2)}`;
-					const reactionData = REACTION_DB[pairKey];
+					tieuDe.innerText = "2Na + 2H₂O → 2NaOH + H₂↑";
+					noiDung.innerText = "Phản ứng tỏa nhiệt mạnh, thoát khí Hidro và tạo dung dịch kiềm!";
 					
-					if (reactionData) {
-					const pos1 = t1.object3D.position;
-					const pos2 = t2.object3D.position;
-					const dist = pos1.distanceTo(pos2);
+					khoiNa.setAttribute('visible', 'false');
+					khoiNuoc.setAttribute('visible', 'false');
+					hieuUng.setAttribute('visible', 'true');
 					
-					// Khi khoảng cách giữa 2 thẻ < 0.55m trong không gian AR
-					if (dist < 0.55) {
-					if (currentReactionKey !== pairKey) {
-					currentReactionKey = pairKey;
+					const toaDoX = (viTriNa.x + viTriNuoc.x) / 2;
+					const toaDoY = (viTriNa.y + viTriNuoc.y) / 2;
+					const toaDoZ = (viTriNa.z + viTriNuoc.z) / 2;
+					hieuUng.setAttribute('position', `${toaDoX} ${toaDoY} ${toaDoZ}`);
 					
-					// Hiển thị thông tin
-					statusTitle.innerText = reactionData.equation;
-					statusDesc.innerText = reactionData.desc;
-					
-					// Kích hoạt hiệu ứng trung tâm
-					effectGlow.setAttribute('color', reactionData.color);
-					reactionEffect.setAttribute('visible', 'true');
-					
-					const midX = (pos1.x + pos2.x) / 2;
-					const midY = (pos1.y + pos2.y) / 2;
-					const midZ = (pos1.z + pos2.z) / 2;
-					reactionEffect.setAttribute('position', `${midX} ${midY} ${midZ}`);
-					
-					// Ẩn mô hình 2 chất tham gia để tập trung vào hiệu ứng
-					t1.querySelector('.model').setAttribute('visible', 'false');
-					t2.querySelector('.model').setAttribute('visible', 'false');
-					
-					speakAI(reactionData.voice);
+					phatGiongNoi("Phản ứng xảy ra mãnh liệt! Natri tác dụng với nước giải phóng khí hi-đrô và tạo dung dịch kiềm Natri hi-đrô-xít.");
 					}
-					requestAnimationFrame(checkReactions);
-					return;
+					} else if (!thayNa && !thayNuoc) {
+					if (daXayRaPhanUng) {
+					daXayRaPhanUng = false;
+					khoiNa.setAttribute('visible', 'true');
+					khoiNuoc.setAttribute('visible', 'true');
+					hieuUng.setAttribute('visible', 'false');
+					tieuDe.innerText = "Đang tìm thẻ...";
+					noiDung.innerText = "Hãy hướng camera vào thẻ Na và H₂O rồi đẩy lại gần nhau";
 					}
 					}
-					}
-					}
-					}
-					
-					// Đặt lại trạng thái nếu tách thẻ ra hoặc không có phản ứng
-					if (currentReactionKey !== null && visibleTargets.length < 2) {
-					currentReactionKey = null;
-					reactionEffect.setAttribute('visible', 'false');
-					targets.forEach(t => t.querySelector('.model').setAttribute('visible', 'true'));
-					statusTitle.innerText = "Phòng thí nghiệm ảo AR";
-					statusDesc.innerText = "Đặt 2 thẻ hóa chất bất kỳ vào camera và đẩy lại gần nhau";
+					requestAnimationFrame(theoDoiKhoangCach);
 					}
 					
-					requestAnimationFrame(checkReactions);
-					}
-					
-					checkReactions();
+					theoDoiKhoangCach();
 				</script>
 			</body>
 		</html>
