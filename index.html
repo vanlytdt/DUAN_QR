@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>AR Hóa Học - Na Bốc Cháy Trong Nước (Chân thực hơn)</title>
+    <title>AR Hóa Học - Na Bốc Cháy Trong Nước (Fix đen)</title>
     <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.2/dist/mindar-image-aframe.prod.js"></script>
     <style>
-        body { margin: 0; overflow: hidden; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #111; }
+        body { margin: 0; overflow: hidden; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #000; }
         #bang-thong-bao {
             position: fixed; top: 15px; left: 50%; transform: translateX(-50%);
             background: rgba(10, 15, 25, 0.95); color: white; padding: 14px 22px;
@@ -64,100 +64,95 @@
         renderer="colorManagement: true; alpha: true; antialias: true;"
         fog="type: linear; color: #0a0a0a; near: 0.5; far: 30;">
 
-        <!-- Ánh sáng nâng cao -->
-        <a-light type="ambient" color="#f0f0ff" intensity="1.6"></a-light>
-        <a-light type="directional" color="#ffffff" intensity="1.2" position="1 4 3"></a-light>
-        <a-light type="directional" color="#ffddaa" intensity="0.9" position="-2 2 1"></a-light>
+        <!-- ÁNH SÁNG MẠNH HƠN (tránh đen) -->
+        <a-light type="ambient" color="#ffffff" intensity="3.0"></a-light>
+        <a-light type="directional" color="#ffffff" intensity="2.5" position="1 4 3"></a-light>
+        <a-light type="directional" color="#ffeebb" intensity="1.8" position="-2 2 1"></a-light>
 
         <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
         <!-- ================= THẺ NATRI (Na) ================= -->
         <a-entity id="the-na" mindar-image-target="targetIndex: 0">
-            <!-- Khối kim loại Natri (ánh bạc thực tế hơn) -->
-            <a-entity id="vat-the-na" geometry="primitive: sphere; radius: 0.2" material="color: #d0d4dc; shader: standard; metalness: 0.9; roughness: 0.15; envMap: none;" position="0 0.05 0" animation="property: rotation; to: 0 360 0; dur: 8000; loop: true; easing: linear;">
-                <!-- Các vết cắt và gợn để trông như kim loại mới cắt -->
-                <a-cone position="0.08 0.1 0.15" rotation="70 20 0" radius-bottom="0.05" radius-top="0.02" height="0.15" material="color: #a0a5b0; shader: standard; metalness: 0.8; roughness: 0.3;"></a-cone>
-                <a-cone position="-0.1 -0.08 -0.05" rotation="30 130 0" radius-bottom="0.04" radius-top="0.01" height="0.1" material="color: #bfc5d0; shader: standard; metalness: 0.85;"></a-cone>
+            <!-- Khối kim loại Natri: dùng standard với emissive nhẹ để không bị tối -->
+            <a-entity id="vat-the-na" geometry="primitive: sphere; radius: 0.2" 
+                material="color: #e0e4ea; shader: standard; metalness: 0.9; roughness: 0.2; emissive: #222222; emissiveIntensity: 0.3;" 
+                position="0 0.05 0" animation="property: rotation; to: 0 360 0; dur: 8000; loop: true; easing: linear;">
+                <a-cone position="0.08 0.1 0.15" rotation="70 20 0" radius-bottom="0.05" radius-top="0.02" height="0.15" material="color: #c0c5d0; shader: standard; metalness: 0.8; roughness: 0.3;"></a-cone>
+                <a-cone position="-0.1 -0.08 -0.05" rotation="30 130 0" radius-bottom="0.04" radius-top="0.01" height="0.1" material="color: #d0d5dd; shader: standard; metalness: 0.85;"></a-cone>
                 <a-text value="Natri (Na)" position="0 0.35 0" align="center" scale="0.6 0.6 0.6" color="#ffffff" side="double"></a-text>
             </a-entity>
 
-            <!-- CỤM PHẢN ỨNG CHÂN THỰC (bao gồm lửa, khói, natri nóng chảy, tia lửa) -->
+            <!-- CỤM PHẢN ỨNG (đã sửa vật liệu tự phát sáng để không đen) -->
             <a-entity id="cum-phan-ung" visible="false" position="0 0.05 0">
-                <!-- Ánh sáng nhấp nháy từ ngọn lửa -->
-                <a-light type="point" color="#ffaa00" intensity="2.5" distance="5" position="0 0.4 0" animation="property: intensity; from: 1.5; to: 3.5; dir: alternate; dur: 80; loop: true;"></a-light>
-                <a-light type="point" color="#ffffff" intensity="1.2" distance="3" position="0 0.2 0"></a-light>
+                <!-- Ánh sáng điểm từ lửa (tăng cường) -->
+                <a-light type="point" color="#ffaa00" intensity="5.0" distance="8" position="0 0.4 0" animation="property: intensity; from: 3.0; to: 6.5; dir: alternate; dur: 80; loop: true;"></a-light>
+                <a-light type="point" color="#ffffff" intensity="3.0" distance="5" position="0 0.2 0"></a-light>
 
-                <!-- Natri nóng chảy lăn tròn (hình cầu màu trắng bạc, hơi biến dạng) -->
+                <!-- Natri nóng chảy: màu trắng sáng, có emissive mạnh -->
                 <a-entity position="0 0.08 0" animation="property: position; from: -0.08 0.04 -0.08; to: 0.1 0.1 0.08; dir: alternate; dur: 180; loop: true;">
-                    <a-sphere radius="0.09" material="color: #f8f9fc; shader: standard; metalness: 0.2; roughness: 0.1; emissive: #ffdd99; emissiveIntensity: 0.8;"></a-sphere>
+                    <a-sphere radius="0.09" material="color: #ffffff; shader: standard; emissive: #ffcc66; emissiveIntensity: 1.2;"></a-sphere>
                 </a-entity>
 
-                <!-- LỚP LỬA NGOÀI CÙNG: Màu đỏ cam, mềm mại, chập chờn -->
+                <!-- LỚP LỬA NGOÀI: Màu đỏ cam, nhưng dùng emissive để tự sáng, bỏ blending additive -->
                 <a-cone position="0 0.45 0" radius-bottom="0.32" radius-top="0.02" height="0.8"
-                    material="color: #e65100; shader: flat; opacity: 0.9; transparent: true; depthWrite: false; side: double; blending: additive;"
+                    material="color: #e65100; shader: standard; emissive: #ff5500; emissiveIntensity: 2.0; opacity: 0.9; transparent: true; depthWrite: false; side: double;"
                     animation="property: scale; from: 1 1 1; to: 1.5 1.8 1.5; dir: alternate; dur: 90; loop: true;"
                     animation__rotation="property: rotation; from: 0 0 0; to: 0 20 0; dir: alternate; dur: 130; loop: true;">
                 </a-cone>
 
-                <!-- LỚP LỬA GIỮA: Vàng rực Natri (màu đặc trưng) -->
+                <!-- LỚP LỬA GIỮA: Vàng rực, emissive rất mạnh -->
                 <a-cone position="0 0.4 0" radius-bottom="0.2" radius-top="0.01" height="0.7"
-                    material="color: #facc15; shader: flat; opacity: 1.0; transparent: true; depthWrite: false; side: double; blending: additive;"
+                    material="color: #facc15; shader: standard; emissive: #ffaa00; emissiveIntensity: 2.8; opacity: 1.0; transparent: true; depthWrite: false; side: double;"
                     animation="property: scale; from: 1.1 1.1 1.1; to: 1.8 2.0 1.8; dir: alternate; dur: 60; loop: true;"
                     animation__rotation="property: rotation; from: 0 30 0; to: 0 -30 0; dir: alternate; dur: 100; loop: true;">
                 </a-cone>
 
-                <!-- LÕI LỬA TRONG CÙNG: Trắng vàng chói, gần như plasma -->
+                <!-- LÕI LỬA TRONG: Trắng vàng chói, emissive cực đại -->
                 <a-sphere position="0 0.22 0" radius="0.16"
-                    material="color: #ffffff; shader: flat; opacity: 0.95; transparent: true; blending: additive; depthWrite: false;"
+                    material="color: #ffffff; shader: standard; emissive: #ffffff; emissiveIntensity: 3.5; opacity: 0.95; transparent: true; depthWrite: false;"
                     animation="property: scale; from: 1 1 1; to: 1.5 1.8 1.5; dir: alternate; dur: 45; loop: true;"
                     animation__opacity="property: material.opacity; from: 0.95; to: 0.8; dir: alternate; dur: 50; loop: true;">
                 </a-sphere>
 
-                <!-- TIA LỬA BẮN RA (các hạt nhỏ phát sáng, chuyển động nhanh) -->
+                <!-- TIA LỬA: thay vì additive, dùng emissive mạnh -->
                 <a-entity id="tia-lua">
-                    <!-- Tia 1 -->
-                    <a-sphere position="0.1 0.6 0.1" radius="0.04" material="color: #ff5500; shader: flat; blending: additive;"
+                    <a-sphere position="0.1 0.6 0.1" radius="0.04" material="color: #ff5500; shader: standard; emissive: #ff4400; emissiveIntensity: 2.5;"
                         animation="property: position; from: 0 0.5 0; to: 0.4 1.2 0.3; dur: 250; loop: true;"
                         animation__scale="property: scale; from: 1 1 1; to: 0.1 0.1 0.1; dur: 250; loop: true;"
                         animation__opacity="property: material.opacity; from: 1; to: 0; dur: 250; loop: true;">
                     </a-sphere>
-                    <!-- Tia 2 -->
-                    <a-sphere position="-0.15 0.7 -0.1" radius="0.03" material="color: #ffbb00; shader: flat; blending: additive;"
+                    <a-sphere position="-0.15 0.7 -0.1" radius="0.03" material="color: #ffbb00; shader: standard; emissive: #ffaa00; emissiveIntensity: 2.0;"
                         animation="property: position; from: 0 0.4 0; to: -0.6 1.4 -0.4; dur: 300; loop: true;"
                         animation__scale="property: scale; from: 1 1 1; to: 0.15 0.15 0.15; dur: 300; loop: true;"
                         animation__opacity="property: material.opacity; from: 0.9; to: 0; dur: 300; loop: true;">
                     </a-sphere>
-                    <!-- Tia 3 -->
-                    <a-sphere position="0.2 0.55 0.2" radius="0.045" material="color: #ff7733; shader: flat; blending: additive;"
+                    <a-sphere position="0.2 0.55 0.2" radius="0.045" material="color: #ff7733; shader: standard; emissive: #ff5500; emissiveIntensity: 2.8;"
                         animation="property: position; from: 0 0.35 0; to: 0.7 1.6 0.5; dur: 280; loop: true;"
                         animation__scale="property: scale; from: 1 1 1; to: 0.2 0.2 0.2; dur: 280; loop: true;"
                         animation__opacity="property: material.opacity; from: 1; to: 0; dur: 280; loop: true;">
                     </a-sphere>
                 </a-entity>
 
-                <!-- KHÓI TRẮNG CUỘN LÊN (nhiều tầng, mượt hơn) -->
+                <!-- KHÓI TRẮNG: dùng standard, màu trắng, opacity giảm dần -->
                 <a-entity id="khoi-trang">
-                    <!-- Khói tầng 1: dày, trắng xám -->
-                    <a-sphere position="0 0.9 0" radius="0.18" material="color: #f8fafc; shader: flat; opacity: 0.9; transparent: true; depthWrite: false; side: double;"
+                    <a-sphere position="0 0.9 0" radius="0.18" material="color: #ffffff; shader: standard; emissive: #cccccc; emissiveIntensity: 0.5; opacity: 0.9; transparent: true; depthWrite: false; side: double;"
                         animation="property: position; from: 0.1 0.75 0.1; to: -0.2 2.0 -0.1; dur: 800; loop: true; easing: easeInOutQuad;"
                         animation__scale="property: scale; from: 1 1 1; to: 3.5 3.5 3.5; dur: 800; loop: true; easing: easeInOutQuad;"
                         animation__opacity="property: material.opacity; from: 0.9; to: 0; dur: 800; loop: true;">
                     </a-sphere>
-                    <!-- Khói tầng 2: trắng mỏng hơn, lệch hướng -->
-                    <a-sphere position="-0.1 1.0 0.1" radius="0.15" material="color: #f1f5f9; shader: flat; opacity: 0.8; transparent: true; depthWrite: false; side: double;"
+                    <a-sphere position="-0.1 1.0 0.1" radius="0.15" material="color: #f1f5f9; shader: standard; emissive: #bbbbbb; emissiveIntensity: 0.3; opacity: 0.8; transparent: true; depthWrite: false; side: double;"
                         animation="property: position; from: -0.2 0.8 -0.1; to: 0.4 2.5 0.3; dur: 950; loop: true; easing: easeInOutQuad;"
                         animation__scale="property: scale; from: 1 1 1; to: 4.0 4.0 4.0; dur: 950; loop: true; easing: easeInOutQuad;"
                         animation__opacity="property: material.opacity; from: 0.85; to: 0; dur: 950; loop: true;">
                     </a-sphere>
-                    <!-- Khói tầng 3: mảnh, nhanh hơn -->
-                    <a-sphere position="0.2 0.85 0.15" radius="0.12" material="color: #ffffff; shader: flat; opacity: 0.75; transparent: true; depthWrite: false; side: double;"
+                    <a-sphere position="0.2 0.85 0.15" radius="0.12" material="color: #ffffff; shader: standard; emissive: #dddddd; emissiveIntensity: 0.4; opacity: 0.75; transparent: true; depthWrite: false; side: double;"
                         animation="property: position; from: 0.3 0.7 0.2; to: -0.5 2.2 -0.4; dur: 700; loop: true; easing: easeInOutQuad;"
                         animation__scale="property: scale; from: 0.8 0.8 0.8; to: 2.8 2.8 2.8; dur: 700; loop: true; easing: easeInOutQuad;"
                         animation__opacity="property: material.opacity; from: 0.8; to: 0; dur: 700; loop: true;">
                     </a-sphere>
                 </a-entity>
 
-                <!-- Dòng chữ chú thích -->
+                <!-- Chú thích -->
                 <a-text value="🔥 2Na + 2H₂O → 2NaOH + H₂↑" position="0 2.4 0" align="center" scale="0.7 0.7 0.7" color="#facc15" side="double" 
                         animation="property: scale; from: 0.6 0.6 0.6; to: 0.75 0.75 0.75; dir: alternate; dur: 500; loop: true;"></a-text>
                 <a-text value="Ngọn lửa vàng rực - Khói trắng bốc lên" position="0 2.1 0" align="center" scale="0.5 0.5 0.5" color="#f1f5f9" side="double"></a-text>
@@ -167,24 +162,22 @@
         <!-- ================= THẺ NƯỚC (H2O) ================= -->
         <a-entity id="the-nuoc" mindar-image-target="targetIndex: 1">
             <a-entity id="vat-the-nuoc" position="0 0.05 0">
-                <!-- Oxi (màu đỏ tươi, có độ bóng) -->
-                <a-sphere position="0 0 0" radius="0.18" material="color: #ef4444; shader: standard; roughness: 0.25; metalness: 0.1;"></a-sphere>
-                <!-- Hidro trắng -->
-                <a-sphere position="-0.16 0.14 0.05" radius="0.11" material="color: #ffffff; shader: standard; roughness: 0.3;"></a-sphere>
-                <a-sphere position="0.16 0.14 -0.05" radius="0.11" material="color: #ffffff; shader: standard; roughness: 0.3;"></a-sphere>
-                <!-- Liên kết (các thanh nối) -->
-                <a-cylinder position="-0.08 0.07 0.0" rotation="0 0 65" radius="0.025" height="0.25" material="color: #cbd5e1; shader: standard;"></a-cylinder>
-                <a-cylinder position="0.08 0.07 0.0" rotation="0 0 -65" radius="0.025" height="0.25" material="color: #cbd5e1; shader: standard;"></a-cylinder>
+                <a-sphere position="0 0 0" radius="0.18" material="color: #ef4444; shader: standard; roughness: 0.3; emissive: #330000; emissiveIntensity: 0.2;"></a-sphere>
+                <a-sphere position="-0.16 0.14 0.05" radius="0.11" material="color: #ffffff; shader: standard; roughness: 0.3; emissive: #222222; emissiveIntensity: 0.2;"></a-sphere>
+                <a-sphere position="0.16 0.14 -0.05" radius="0.11" material="color: #ffffff; shader: standard; roughness: 0.3; emissive: #222222; emissiveIntensity: 0.2;"></a-sphere>
+                <a-cylinder position="-0.08 0.07 0.0" rotation="0 0 65" radius="0.025" height="0.25" material="color: #cbd5e1; shader: standard; roughness: 0.5;"></a-cylinder>
+                <a-cylinder position="0.08 0.07 0.0" rotation="0 0 -65" radius="0.025" height="0.25" material="color: #cbd5e1; shader: standard; roughness: 0.5;"></a-cylinder>
                 <a-text value="Nước (H₂O)" position="0 0.4 0" align="center" scale="0.65 0.65 0.65" color="#e2e8f0" side="double"></a-text>
             </a-entity>
         </a-entity>
     </a-scene>
 
     <script>
+        // ... (phần JavaScript giữ nguyên như trước, nhưng cập nhật câu nói)
         let audioCtx = null;
         let amThanhNoise = null;
+        let amThanhHoi = null;
         let giongNoiChuan = null;
-        let amThanhHoi = null; // Tiếng hơi nước
 
         function layGiongDoc() {
             if ('speechSynthesis' in window) {
@@ -200,7 +193,6 @@
                 if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
                 if (audioCtx.state === 'suspended') audioCtx.resume();
             } catch (e) {}
-
             if ('speechSynthesis' in window) {
                 window.speechSynthesis.cancel();
                 const amThanhMoDau = new SpeechSynthesisUtterance(' ');
@@ -209,61 +201,46 @@
             }
         }
 
-        // Tạo âm thanh lửa cháy (nhiễu trắng qua filter)
         function batAmThanhLua() {
             try {
                 if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
                 if (audioCtx.state === 'suspended') audioCtx.resume();
 
-                // Âm thanh lửa nổ lách tách
                 const bufferSize = audioCtx.sampleRate * 3;
                 const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
                 const data = buffer.getChannelData(0);
-                for (let i = 0; i < bufferSize; i++) {
-                    data[i] = (Math.random() * 2 - 1) * 0.6;
-                }
+                for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * 0.6;
                 amThanhNoise = audioCtx.createBufferSource();
                 amThanhNoise.buffer = buffer;
                 amThanhNoise.loop = true;
-
                 const filter = audioCtx.createBiquadFilter();
                 filter.type = 'bandpass';
                 filter.frequency.value = 900;
                 filter.Q.value = 0.5;
-
                 const gain = audioCtx.createGain();
                 gain.gain.value = 0.8;
-
                 amThanhNoise.connect(filter);
                 filter.connect(gain);
                 gain.connect(audioCtx.destination);
                 amThanhNoise.start();
 
-                // Thêm tiếng hơi nước rít nhẹ (tần số cao)
+                // tiếng hơi nước
                 const bufferHoi = audioCtx.createBuffer(1, audioCtx.sampleRate * 2, audioCtx.sampleRate);
                 const dataHoi = bufferHoi.getChannelData(0);
-                for (let i = 0; i < dataHoi.length; i++) {
-                    dataHoi[i] = (Math.random() * 2 - 1) * 0.3;
-                }
+                for (let i = 0; i < dataHoi.length; i++) dataHoi[i] = (Math.random() * 2 - 1) * 0.3;
                 amThanhHoi = audioCtx.createBufferSource();
                 amThanhHoi.buffer = bufferHoi;
                 amThanhHoi.loop = true;
-
                 const filterHoi = audioCtx.createBiquadFilter();
                 filterHoi.type = 'highpass';
                 filterHoi.frequency.value = 3000;
-
                 const gainHoi = audioCtx.createGain();
                 gainHoi.gain.value = 0.3;
-
                 amThanhHoi.connect(filterHoi);
                 filterHoi.connect(gainHoi);
                 gainHoi.connect(audioCtx.destination);
                 amThanhHoi.start();
-
-            } catch (e) {
-                console.warn("Không thể tạo âm thanh:", e);
-            }
+            } catch (e) {}
         }
 
         function tatAmThanhLua() {
@@ -278,7 +255,6 @@
                 msg.lang = 'vi-VN';
                 if (giongNoiChuan) msg.voice = giongNoiChuan;
                 msg.rate = 0.92;
-                msg.pitch = 1.0;
                 window.speechSynthesis.speak(msg);
             }
         }
@@ -290,30 +266,22 @@
         const cumPhanUng = document.querySelector('#cum-phan-ung');
         const tieuDe = document.querySelector('#tieu-de');
         const noiDung = document.querySelector('#noi-dung');
-
         let daXayRaPhanUng = false;
 
         function theoDoiKhoangCach() {
             const thayNa = theNa.object3D.visible;
             const thayNuoc = theNuoc.object3D.visible;
-
             if (thayNa && thayNuoc) {
                 const viTriNa = theNa.object3D.position;
                 const viTriNuoc = theNuoc.object3D.position;
-                // Tính khoảng cách thực tế dựa trên vị trí tương đối (vì cả hai target có thể ở xa)
                 const khoangCach = viTriNa.distanceTo(viTriNuoc);
-
-                // Ngưỡng kích hoạt: giảm xuống còn 0.6 để dễ dàng trải nghiệm
                 if (khoangCach < 0.6 && !daXayRaPhanUng) {
                     daXayRaPhanUng = true;
-
                     tieuDe.innerText = "🔥 Phản ứng bùng cháy!";
                     noiDung.innerText = "Natri nóng chảy vo tròn, bốc cháy ngọn lửa vàng rực, khói trắng cuộn lên!";
-
                     vatTheNa.setAttribute('visible', 'false');
                     vatTheNuoc.setAttribute('visible', 'false');
                     cumPhanUng.setAttribute('visible', 'true');
-
                     batAmThanhLua();
                     phatGiongNoi("Phản ứng mãnh liệt! Natri nóng chảy chạy tròn trên mặt nước, bùng ngọn lửa vàng rực đặc trưng, kèm theo khói trắng bốc lên nghi ngút. Khí hiđrô sinh ra bị đốt cháy ngay lập tức.");
                 }
@@ -330,7 +298,6 @@
             }
             requestAnimationFrame(theoDoiKhoangCach);
         }
-
         theoDoiKhoangCach();
     </script>
 </body>
