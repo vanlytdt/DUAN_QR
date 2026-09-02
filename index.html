@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#07162b" />
-  <title>NAH2O-V2 — Mô phỏng AR Na và H₂O</title>
+  <title>NAH2O-V3 — Mô phỏng AR Na và H₂O</title>
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
   <style>
@@ -148,7 +148,6 @@
     #equation-toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
     #equation-toast strong { display: block; margin-bottom: 3px; font-size: 17px; }
     #equation-toast span { color: #ffedb8; font-size: 13px; }
-    .voice-button { grid-column: 1 / -1; }
     .hidden { display: none !important; }
   </style>
   <script>
@@ -221,7 +220,6 @@
           this.startReaction(this.lastTickTime);
         };
         window.resetReaction = () => this.reset();
-        window.replayNarration = () => this.speakNarration();
         this.ready = true;
       },
 
@@ -430,7 +428,7 @@
           return;
         }
         const utterance = new SpeechSynthesisUtterance(
-          'Phương trình mô phỏng: Hai natri tác dụng với hai nước tạo thành hai natri hiđroxit và khí hiđrô. Trong mô phỏng, mẩu natri nổi, chuyển động, nhỏ dần và giải phóng bọt khí.'
+          'Natri tác dụng với nước tạo thành natri hiđroxit và khí hiđrô. Trong mô phỏng, mẩu natri nổi, chuyển động, nhỏ dần và giải phóng bọt khí.'
         );
         const voices = window.speechSynthesis.getVoices();
         const vietnameseVoice = voices.find((voice) => voice.lang && voice.lang.toLowerCase().startsWith('vi'));
@@ -480,7 +478,7 @@
   </script>
 </head>
 <body>
-  <div id="build-badge">NAH2O-V2</div>
+  <div id="build-badge">NAH2O-V3</div>
 
   <section id="start-panel" class="panel" aria-live="polite">
     <h1>Na + H₂O</h1>
@@ -513,14 +511,13 @@
     <div class="buttons">
       <button class="primary" type="button" onclick="previewReaction()">Xem mô phỏng</button>
       <button class="secondary" type="button" onclick="resetReaction()">Làm lại</button>
-      <button class="secondary voice-button" type="button" onclick="replayNarration()">🔊 Đọc lại thuyết minh</button>
     </div>
   </section>
 
   <a-scene
     id="ar-scene"
     na-water-controller
-    mindar-image="imageTargetSrc: ./targets_na_h2o_v2.mind; maxTrack: 2; autoStart: false; filterMinCF: 0.0001; filterBeta: 0.001; warmupTolerance: 2; missTolerance: 5; uiLoading: no; uiScanning: no; uiError: no"
+    mindar-image="imageTargetSrc: ./targets_na_h2o_v3.mind; maxTrack: 2; autoStart: false; filterMinCF: 0.0001; filterBeta: 0.001; warmupTolerance: 2; missTolerance: 5; uiLoading: no; uiScanning: no; uiError: no"
     color-space="sRGB"
     renderer="colorManagement: true; physicallyCorrectLights: true; antialias: true; alpha: true"
     vr-mode-ui="enabled: false"
@@ -643,7 +640,7 @@
         startButton.disabled = false;
         startButton.textContent = 'Tải lại trang để thử';
         startButton.dataset.action = 'reload';
-        updateStatus('Khởi động quá lâu', 'Kiểm tra quyền camera và file targets_na_h2o_v2.mind.', 'error');
+        updateStatus('Khởi động quá lâu', 'Kiểm tra quyền camera và file targets_na_h2o_v3.mind.', 'error');
       }, 15000);
     }
 
@@ -668,7 +665,7 @@
       startButton.disabled = false;
       startButton.textContent = 'Thử bật lại camera';
       const videoFail = event.detail && event.detail.error === 'VIDEO_FAIL';
-      updateStatus('Không thể khởi động AR', videoFail ? 'Hãy cấp quyền camera và mở bằng HTTPS.' : 'Kiểm tra targets_na_h2o_v2.mind nằm cùng thư mục.', 'error');
+      updateStatus('Không thể khởi động AR', videoFail ? 'Hãy cấp quyền camera và mở bằng HTTPS.' : 'Kiểm tra targets_na_h2o_v3.mind nằm cùng thư mục.', 'error');
     });
   </script>
 </body>
